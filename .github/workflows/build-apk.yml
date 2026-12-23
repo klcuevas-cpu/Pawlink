@@ -30,14 +30,14 @@ jobs:
         working-directory: pawlink-android
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Build Debug APK
+      - name: Build Release APK
         working-directory: pawlink-android/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: pawlink-debug-apk
-          path: pawlink-android/android/app/build/outputs/apk/debug/*.apk
+          name: pawlink-release-apk
+          path: pawlink-android/android/app/build/outputs/apk/release/*.apk
