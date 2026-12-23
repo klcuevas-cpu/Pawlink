@@ -31,8 +31,8 @@ try {
 } catch (e) {}
 
 const A = {
-  logo: require('./assets/logo.png'), logoHdr: require('./assets/logo-header.png'), icon: require('./assets/icon.png'),
-  dog: require('./assets/pet-dog.jpg'), cat: require('./assets/pet-cat.jpg'), hero: require('./assets/hero-pets.jpg'),
+  logo: require('./assets/icon.png'), logoHdr: require('./assets/icon.png'), icon: require('./assets/icon.png'),
+  dog: require('./assets/icon.png'), cat: require('./assets/icon.png'), hero: require('./assets/icon.png'),
 };
 const RATIO = { logo: 956 / 678, logoHdr: 896 / 606 };
 
