@@ -11,26 +11,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Install dependencies
+        working-directory: pawlink-android
+        run: npm ci || npm install --legacy-peer-deps
+
+      - name: Generate Android project (Expo Prebuild)
+        working-directory: pawlink-android
+        run: npx expo prebuild --platform android --non-interactive
+
       - name: Build Debug APK
+        working-directory: pawlink-android/android
         run: |
-          GRADLEW=$(find pawlink-android -name "gradlew" | head -n 1)
-          if [ -z "$GRADLEW" ]; then
-            echo "ERROR: Could not find gradlew inside pawlink-android!"
-            ls -la pawlink-android
-            exit 1
-          fi
-          chmod +x "$GRADLEW"
-          cd "$(dirname "$GRADLEW")"
-          ./gradlew assembleDebug
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: pawlink-debug-apk
-          path: pawlink-android/**/build/outputs/apk/debug/*.apk
+          path: pawlink-android/android/app/build/outputs/apk/debug/*.apk
