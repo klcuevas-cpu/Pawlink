@@ -30,12 +30,12 @@ jobs:
         working-directory: pawlink-android
         run: npx expo prebuild --platform android --non-interactive
 
-   - name: Disable R8 minification for release crash fix
-     working-directory: pawlink-android/android
-     run: |
-       if [ -f gradle.properties ]; then
-         printf "\nandroid.enableMinifyInReleaseBuilds=false\nandroid.enableShrinkResourcesInReleaseBuilds=false\n" >> gradle.properties
-       fi
+      - name: Disable R8 minification for release crash fix
+        working-directory: pawlink-android/android
+        run: |
+          if [ -f gradle.properties ]; then
+            printf "\nandroid.enableMinifyInReleaseBuilds=false\nandroid.enableShrinkResourcesInReleaseBuilds=false\n" >> gradle.properties
+          fi
 
       - name: Build Release APK
         working-directory: pawlink-android/android
