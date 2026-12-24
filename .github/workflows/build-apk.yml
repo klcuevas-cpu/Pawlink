@@ -1,3 +1,4 @@
+```yaml
 name: Build Pawlink APK
 
 on:
@@ -30,12 +31,25 @@ jobs:
         working-directory: pawlink-android
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Disable R8 minification for release crash fix
+      - name: Disable R8 minification & add WorkDatabase keep rules
         working-directory: pawlink-android/android
         run: |
           if [ -f gradle.properties ]; then
-            printf "\nandroid.enableMinifyInReleaseBuilds=false\nandroid.enableShrinkResourcesInReleaseBuilds=false\n" >> gradle.properties
+            sed -i 's/android.enableMinifyInReleaseBuilds=true/android.enableMinifyInReleaseBuilds=false/g' gradle.properties
+            sed -i 's/android.enableShrinkResourcesInReleaseBuilds=true/android.enableShrinkResourcesInReleaseBuilds=false/g' gradle.properties
           fi
+          if [ -f app/build.gradle ]; then
+            sed -i 's/minifyEnabled enableMinifyInReleaseBuilds/minifyEnabled false/g' app/build.gradle
+            sed -i 's/shrinkResources enableShrinkResourcesInReleaseBuilds/shrinkResources false/g' app/build.gradle
+            sed -i 's/minifyEnabled true/minifyEnabled false/g' app/build.gradle
+            sed -i 's/shrinkResources true/shrinkResources false/g' app/build.gradle
+          fi
+          mkdir -p app
+          cat << 'EOF' >> app/proguard-rules.pro
+          -keep class androidx.work.impl.WorkDatabase_Impl { *; }
+          -keep class androidx.work.** { *; }
+          -keep class androidx.room.** { *; }
+          EOF
 
       - name: Build Release APK
         working-directory: pawlink-android/android
