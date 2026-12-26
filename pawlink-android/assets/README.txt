@@ -1,7 +1,7 @@
-Copy these files from your iOS project's assets folder into this folder (replace any with the same name):
-  icon.png  logo.png  logo-header.png  pet-dog.jpg  pet-cat.jpg  hero-pets.jpg
-Also replace the three android-icon-*.png files (Expo placeholders) with your own adaptive icon:
-  android-icon-foreground.png (logo on transparent, 1024x1024, keep it inside the centre 66%)
-  android-icon-background.png (solid or pattern, 1024x1024)
-  android-icon-monochrome.png (single-colour logo on transparent, 1024x1024)
-notification-icon.png is a simple white paw on transparent; replace it with your own white-on-transparent 96x96 icon if you like.
+All images the app needs are included. They are original PawLink starter artwork (paw logo, illustrated dog and cat, hero banner, app icons).
+To use your own artwork, replace a file with one of the same name and similar proportions:
+  logo.png 956x678 (transparent)        logo-header.png 896x606 (paw mark only, shown about 44x30 px)
+  pet-dog.jpg / pet-cat.jpg (square)    hero-pets.jpg 1200x700
+  icon.png 1024x1024 (no transparency)  splash-icon.png 1024x1024 (transparent)
+  android-icon-foreground.png (logo on transparent, keep inside the centre 66%), android-icon-background.png, android-icon-monochrome.png (1024x1024)
+  notification-icon.png 96x96 (white on transparent)  favicon.png 48x48
